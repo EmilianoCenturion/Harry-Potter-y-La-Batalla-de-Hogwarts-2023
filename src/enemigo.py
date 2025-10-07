@@ -9,7 +9,7 @@ class Enemigo(pygame.sprite.Sprite):
         super().__init__(grupos)
         self.animaciones = hoja_sprite.obtener_diccionario_de_animaciones(1)
         self.movimiento_actual = 0
-        self.direccion = "derecha"
+        self.direccion = "izquierda"
         self.image = self.animaciones[self.direccion][self.movimiento_actual]
         self.rect = self.image.get_rect(center=(x, y))
         self.mascara = pygame.mask.from_surface(self.image)
@@ -22,6 +22,8 @@ class Enemigo(pygame.sprite.Sprite):
         self.tiempo_disparo = 0
         self.distancia_cambio_direccion_derecha = distancia_cambio_direccion_derecha
         self.distancia_cambio_direccion_izquierda = distancia_cambio_direccion_izquierda
+       
+        
     def update(self):
         tiempo_actual = pygame.time.get_ticks()
         self.contador_pasos += 1

@@ -12,9 +12,9 @@ class Jugador(pygame.sprite.Sprite):
         self.animaciones = hoja_sprite.obtener_diccionario_de_animaciones(1)
         self.movimiento_actual = 0
         self.image = self.animaciones["derecha"][self.movimiento_actual]
-        self.rect = self.image.get_rect(center = (50,1000))
+        self.rect = self.image.get_rect(center = (20,600))
         self.mascara = pygame.mask.from_surface(self.image)
-        self.velocidad_x = 10
+        self.velocidad_x = 5
         self.velocidad_y = 0
         self.ultima_actualizacion = pygame.time.get_ticks()    
         self.tiempo_de_animacion = 100
@@ -23,10 +23,11 @@ class Jugador(pygame.sprite.Sprite):
         self.puntaje = 0
         self.magia  = 100
         self.recogida = False
+    
     def update(self): 
         
         keys = pygame.key.get_pressed()
-        if keys[K_RIGHT]:
+        if keys[K_RIGHT] :
             
             if self.rect.right <= ancho:
                 self.rect.x += self.velocidad_x
@@ -37,7 +38,7 @@ class Jugador(pygame.sprite.Sprite):
                     if self.movimiento_actual == 3:
                         self.movimiento_actual = 0
                     self.ultima_actualizacion = tiempo_actual
-        if keys[K_LEFT]:
+        if keys[K_LEFT] :
             
             if self.rect.x >= 0:
                 self.rect.x -= self.velocidad_x
@@ -49,7 +50,8 @@ class Jugador(pygame.sprite.Sprite):
                         self.movimiento_actual = 0
                     self.ultima_actualizacion = tiempo_actual
         if keys[K_SPACE] and self.en_suelo:
-                self.velocidad_y = -35
+                
+                self.velocidad_y = -37
                 self.en_suelo = False
         
         self.velocidad_y += 4
@@ -118,5 +120,6 @@ class Jugador(pygame.sprite.Sprite):
         for hechizo in colisones:
             if self.rect.colliderect(hechizo.rect):
                 self.vidas -= 1
+    
                 
             

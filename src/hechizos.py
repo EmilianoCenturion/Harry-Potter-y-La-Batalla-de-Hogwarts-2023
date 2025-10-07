@@ -2,7 +2,7 @@ import pygame
 from configuraciones import *
 
 class Hechizos(pygame.sprite.Sprite):
-    def __init__(self, grupos, color, velocidad, posicion_inicial, ancho, largo, direccion = None):
+    def __init__(self, grupos, color, velocidad, posicion_inicial, ancho, largo, duracion, direccion = None):
         super().__init__(grupos)
         self.ancho = ancho
         self.largo = largo
@@ -10,7 +10,7 @@ class Hechizos(pygame.sprite.Sprite):
         self.image.fill(color)
         self.direccion = direccion
         self.velocidad = velocidad
-        self.duracion = 75
+        self.duracion = duracion
         # Determina la posición inicial según la dirección
         if direccion == "izquierda":
             self.rect = self.image.get_rect(midright=posicion_inicial)

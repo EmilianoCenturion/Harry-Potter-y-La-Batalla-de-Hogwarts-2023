@@ -8,9 +8,9 @@ ancho , largo = dimension_ventana.current_w , dimension_ventana.current_h
 ANCHO_JUGADOR = 32
 LARGO_JUGADOR = 48
 
-resolucion_de_pantalla = (ancho,largo)
+resolucion_de_pantalla = (1500,900)
 
-FPS = 40
+FPS = 60
 
 ### PALETA DE COLORES ###
 
